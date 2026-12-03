@@ -1,0 +1,7 @@
+# Never commit project data (data-use rule, Section 3 of the brief)
+*.csv
+*.mp3
+*.wav
+*.npz
+__pycache__/
+.venv/

@@ -1,0 +1,21 @@
+{
+  "encoder": "xlm-roberta-base",
+  "pooling": "cls",
+  "max_tokens": 256,
+  "classes": [
+    "anger",
+    "contempt",
+    "disgust",
+    "fear",
+    "happy",
+    "hopeful",
+    "neutral",
+    "sad",
+    "sarcastic",
+    "surprise",
+    "sympathetic"
+  ],
+  "input_dim": 768,
+  "bin_minutes": 5,
+  "model_name": "A2: CLS pooling"
+}
