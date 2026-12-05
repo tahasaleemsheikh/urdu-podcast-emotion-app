@@ -2,7 +2,7 @@
 torch
 transformers>=4.40
 sentencepiece
-streamlit>=1.35
+streamlit>=1.68
 pandas
 numpy
 plotly

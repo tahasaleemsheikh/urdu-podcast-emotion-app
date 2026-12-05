@@ -55,10 +55,11 @@ predictions["minute"] = (predictions["start_s"] / 60).round(2)
 # 1. table of predictions
 st.subheader("Predicted emotion per clip")
 table_columns = ["start_s", "predicted_emotion", "confidence", "transcript"]
-st.dataframe(predictions[table_columns], use_container_width=True, height=350)
+st.dataframe(predictions[table_columns], width="stretch", height=350)
 st.download_button("Download predictions (CSV)",
                    predictions.drop(columns=["minute"]).to_csv(index=False).encode("utf-8-sig"),
-                   file_name="emotion_predictions.csv", mime="text/csv")
+                   file_name="emotion_predictions.csv", mime="text/csv",
+                   on_click="ignore")   # downloading must not re-run the predictions
 
 # 2. emotion trend graph (share of each emotion per bin)
 st.subheader(f"Emotion trends ({bin_minutes}-minute bins)")
@@ -67,11 +68,11 @@ trend_long = trend.reset_index().melt(id_vars="minutes", var_name="emotion", val
 trend_figure = px.area(trend_long, x="minutes", y="share", color="emotion",
                        category_orders={"minutes": list(trend.index)})
 trend_figure.update_layout(yaxis_tickformat=".0%", xaxis_title="minutes from start", yaxis_title="share of clips")
-st.plotly_chart(trend_figure, use_container_width=True)
+st.plotly_chart(trend_figure, width="stretch")
 
 # 3. per-clip emotion timeline
 st.subheader("Per-clip emotion timeline")
 timeline_figure = px.scatter(predictions, x="minute", y="predicted_emotion", color="predicted_emotion",
                              hover_data=["start_s", "confidence"])
 timeline_figure.update_layout(showlegend=False, xaxis_title="minutes from start", yaxis_title="", height=420)
-st.plotly_chart(timeline_figure, use_container_width=True)
+st.plotly_chart(timeline_figure, width="stretch")
