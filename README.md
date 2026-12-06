@@ -1,5 +1,7 @@
 # Urdu Podcast Emotion Analyzer (Streamlit)
 
+**Live app:** https://urdu-podcast-emotion-app-n7ef6m7dsoc6dftlugyn2t.streamlit.app/
+
 Upload a CSV of a transcribed podcast episode with at least the columns `start_s` and `transcript`.
 The app predicts one of 11 emotions per clip and shows:
 
