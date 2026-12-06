@@ -2,6 +2,8 @@
 
 **Live app:** https://urdu-podcast-emotion-app-n7ef6m7dsoc6dftlugyn2t.streamlit.app/
 
+**Group members:** Taha Saleem (23F-0517) · Amna Noor (23F-0811)
+
 Upload a CSV of a transcribed podcast episode with at least the columns `start_s` and `transcript`.
 The app predicts one of 11 emotions per clip and shows:
 
